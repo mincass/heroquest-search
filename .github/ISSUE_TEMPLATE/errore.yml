@@ -1,6 +1,8 @@
 name: Segnala bug o errore
 description: Un dato sbagliato, un collegamento che non funziona o una richiesta dell'autore
 title: "Errore: "
+assignees:
+  - mincass
 body:
   - type: input
     id: scheda
