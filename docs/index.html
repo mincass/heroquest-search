@@ -118,7 +118,7 @@ details b{font-size:14px;overflow-wrap:anywhere}
  <p><strong>Che cos'è questo sito.</strong> Un catalogo amatoriale, gratuito e senza pubblicità, che aiuta a trovare avventure per HeroQuest create dagli appassionati. Contiene schede descrittive e link: nessuna avventura è ospitata o distribuita qui.</p>
  <p><strong>Nessuna affiliazione.</strong> Il sito non è affiliato, sponsorizzato o approvato da Hasbro, Avalon Hill, Games Workshop o dal Forum Italiano di HeroQuest. HeroQuest e Avalon Hill sono marchi di Hasbro. Gli altri marchi, nomi e personaggi citati appartengono ai rispettivi titolari e compaiono solo per descrivere le avventure.</p>
  <p><strong>Diritti degli autori.</strong> Le avventure appartengono a chi le ha create. Il forum dichiara i propri contenuti sotto licenza CC BY-NC-ND 3.0 Italia: prima di riutilizzare un file, controlla le condizioni sul forum e nel file stesso.</p>
- <p><strong>Correzioni e rimozioni.</strong> Se sei l'autore di un'avventura, un gestore del forum o il titolare di un diritto e vuoi correggere o togliere una scheda, usa il pulsante "<a class="seg" href="#">Segnala bug o errore</a>" indicando il titolo e il motivo. Le segnalazioni su GitHub sono pubbliche: non inserire dati personali.</p>
+ <p><strong>Correzioni e rimozioni.</strong> Se sei l'autore di un'avventura, un gestore del forum o il titolare di un diritto e vuoi correggere o togliere una scheda, usa il pulsante "<a class="seg" href="#">Segnala bug o errore</a>" indicando il titolo e il motivo. Si apre un modulo Google che non richiede un account; le risposte le legge solo il gestore del sito.</p>
  <p><strong>Nessuna garanzia.</strong> Durata, materiali e requisiti sono indicativi e possono contenere errori. Verificali nel libretto prima di giocare. "Gioco base" indica la scatola di HeroQuest, valutata sull'edizione Avalon Hill del 2021: le avventure classiche usano lo stesso tabellone e quasi gli stessi mostri. "Con sostituzioni" vuol dire che si gioca con il gioco base usando altri pezzi al posto di quelli mancanti.</p>
  <p><strong>Licenze.</strong> Il codice è distribuito con licenza MIT-0; testi e dati originali del catalogo con licenza CC BY 4.0. Le licenze non si estendono ai materiali di terzi.</p>
  <p><a href="privacy.html">Informativa privacy</a></p>
@@ -132,8 +132,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ahq_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ahq_'+k,JSON.stringify(v))}catch(e){}}};
 // Segnalazioni: si aprono come issue nel repository, che avvisa chi lo gestisce.
-const REPO='https://github.com/mincass/heroquest-search';
-const segnala=r=>REPO+'/issues/new?template=errore.yml'+(r?'&title='+encodeURIComponent('Errore: '+r.titolo)+'&scheda='+encodeURIComponent(r.titolo+' (scheda '+r.id+')'):'');
+const MODULO='https://docs.google.com/forms/d/e/1FAIpQLSfsyEHl40isI9PAEZDJKQT5-qAoxBrVym55rB9tOUzWP95rvA/viewform';
+const segnala=r=>MODULO+(r?'?usp=pp_url&entry.1709607523='+encodeURIComponent(r.titolo+' (scheda '+r.id+')'):'');
 document.querySelectorAll('.seg').forEach(a=>{a.href=segnala();a.target='_blank';a.rel='noopener'});
 let D=[],list=[],shown=60;const favs=new Set(store.get('favs',[]));
 const ctrls=['q','ita','solo','fav','fEd','fTipo','fDur','fCosa','fMini','fReg','fEspM','sort'];let E={},G={};const mie=new Set(store.get('esp',[]));
