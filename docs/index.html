@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivio HeroQuest</title>
+<meta name="description" content="Catalogo di avventure amatoriali per HeroQuest: tema, durata, materiali e contenuto dei file, con il collegamento alla scheda del forum.">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:dark;--bg:#191c1f;--panel:#23282c;--line:#353b40;--ink:#ece8df;--mute:#a7a59e;--red:#c8312a;--teal:#2f7a72;--warn:#c9a227;--tile:#2a2f33}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#e3e2dd;--panel:#f6f5f2;--line:#cfcdc6;--ink:#1b1d1f;--mute:#5d5d58;--tile:#d6d4ce}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+header{background:linear-gradient(90deg,var(--bg) 0 30%,transparent 75%),repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,var(--line) 0 1px,var(--tile) 1px 34px);border-bottom:6px solid var(--red);padding:28px max(5vw,16px) 22px}
+h1{font-size:clamp(34px,6vw,50px)}
+header p{margin:8px 0 0;color:var(--mute);max-width:64ch}
+#stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+#stats b{font-size:28px;line-height:1;display:block}
+#stats span{color:var(--mute);font-size:14px}
+.nota{border-left:0;background:var(--panel);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:15px}
+a{color:inherit}
+.bar{background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+@media(min-width:900px){.bar{position:sticky;top:0;z-index:5}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:8px}
+#q,select,.tog,.btn{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px}
+#q{flex:1 1 260px;padding:8px 14px}
+select{padding:0 10px;max-width:100%}
+.tog{display:flex;align-items:center;gap:8px;padding:0 12px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--red)}
+.btn{padding:0 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+#espBox{margin-top:8px;background:var(--panel)}#espBox p{margin:0 0 8px;color:var(--mute);font-size:14px}#espBox[open]{padding-bottom:12px}
+@media(min-width:900px){#espBox[open]{max-height:55vh;overflow:auto}}
+#count{color:var(--mute);font-size:14px;margin-left:auto}
+main{padding:20px max(5vw,16px) 32px;max-width:1400px;margin:0 auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer}
+.card:hover{border-color:var(--red)}
+.card strong{font-size:18px;line-height:1.2}
+.card .t{color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.mid{background:var(--warn);border-color:var(--warn);color:#1b1d1f}
+.no{background:var(--red);border-color:var(--red);color:#fff}
+.off{border-style:dashed}
+.foot{display:flex;justify-content:space-between;margin-top:auto;font-size:14px;color:var(--mute)}
+#empty{display:none;padding:40px 0;color:var(--mute);text-align:center}
+#more{display:none;margin:20px auto 0}
+footer{border-top:1px solid var(--line);padding:18px max(5vw,16px) 84px;color:var(--mute);font-size:14px}
+footer p{max-width:80ch;margin:0 0 8px}footer h2{font-size:20px;margin:0 0 8px;color:var(--ink)}
+dialog{border:0;padding:0;border-radius:12px;max-width:780px;width:calc(100% - 24px);background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+.dh{background:var(--red);color:#fff;padding:18px 20px 14px}
+.dh h2{font-size:clamp(24px,4vw,34px)}
+.dh .tags{margin-top:8px}.dh .tag{border-color:#ffffff80;color:#fff}
+.db{padding:16px 20px;display:grid;gap:14px}
+.db h3{margin:0 0 2px;font-size:14px;color:var(--mute);font-weight:600}
+.db p{margin:0;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+details{border:1px solid var(--line);border-radius:8px;padding:0 12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+summary::before{content:"+";width:1.2em;color:var(--red)}details[open] summary::before{content:"–"}
+details ul{margin:2px 0 12px;padding-left:20px;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+details b{font-size:14px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 8px}
+.hint{padding:0 20px 76px;margin:0;font-size:14px;color:var(--mute)}
+#segn{position:fixed;right:16px;bottom:16px;z-index:9;border:2px solid var(--red);border-radius:99px;box-shadow:0 2px 10px rgb(0 0 0/.35)}
+</style>
+</head>
+<body>
+<header>
+ <h1>Archivio HeroQuest</h1>
+ <p>Avventure amatoriali per HeroQuest dal Forum Italiano di HeroQuest: cerca, filtra e apri la scheda per sapere che cosa contiene e che cosa serve per giocarla.</p>
+ <div id="stats"></div>
+</header>
+<p class="nota" style="margin:0"><strong>Questo sito è solo un motore di ricerca:</strong> non ospita e non distribuisce avventure. I file restano sul Forum Italiano di HeroQuest e si scaricano da lì, con l'<a href="https://heroquestforum.it/index.php?/register/" target="_blank" rel="noopener">iscrizione gratuita</a>.</p>
+<div class="bar">
+ <div class="row">
+  <input id="q" type="search" placeholder="Cerca titolo, tema, autore…" aria-label="Cerca">
+  <label class="tog"><input type="checkbox" id="ita"> Solo italiano</label>
+  <label class="tog"><input type="checkbox" id="solo"> In solitaria</label>
+  <label class="tog"><input type="checkbox" id="fav"> Solo preferiti</label>
+ </div>
+ <div class="row">
+  <select id="fEd" aria-label="Edizione"><option value="">Tutte le edizioni</option><option>Avalon Hill (2021)</option><option>Classica (1989)</option></select>
+  <select id="fTipo" aria-label="Tipo"><option value="">Tutti i tipi</option><option value="Quest singole">Quest singole (1 impresa)</option><option value="Quest mini">Quest mini (2-5 imprese)</option><option>Questpack</option><option>Raccolte di quest</option></select>
+  <select id="fDur" aria-label="Durata"><option value="">Qualsiasi durata</option><option value="1">Una serata (circa 1 ora)</option><option value="2">Da 2 a 5 ore</option><option value="3">Più serate</option></select>
+  <select id="fCosa" aria-label="Che cosa serve"><option value="">Qualsiasi requisito</option><option value="base">Solo gioco base</option><option value="stampe">Gioco base + stampe incluse</option><option value="adatt">Gioco base con sostituzioni</option><option value="esp">Richiede espansioni</option><option value="altro">Servono altri elementi</option><option value="dub">Da verificare</option></select>
+  <select id="fMini" aria-label="Miniature"><option value="">Qualsiasi miniatura</option><option value="no">Nessuna miniatura extra</option><option value="stl">Stampabili in 3D (file inclusi)</option><option value="carta">Di carta (incluse)</option><option value="procurare">Da procurare</option></select>
+  <select id="fReg" aria-label="Regole"><option value="">Qualsiasi regolamento</option><option value="std">Senza regolamenti alternativi</option></select>
+  <select id="sort" aria-label="Ordina"><option value="def">Ordine del catalogo</option><option value="tit">Titolo A–Z</option><option value="new">Più recenti sul forum</option></select>
+  <button class="btn red" id="rnd">Pesca un'avventura</button>
+  <button class="btn" id="reset">Azzera filtri</button>
+  <span id="count" role="status"></span>
+ </div>
+ <details id="espBox"><summary id="espT">Scegli le espansioni</summary>
+  <p>Spunta le espansioni e scegli che cosa vedere.</p>
+  <div class="row"><select id="fEspM" aria-label="Uso delle espansioni"><option value="ho">Ho queste: mostra che cosa posso giocare</option><option value="usa">Mostra le avventure che ne richiedono almeno una</option></select></div>
+  <div class="row" id="espL"></div>
+ </details>
+</div>
+<main>
+ <div id="grid"></div>
+ <div id="empty">Nessuna avventura con questi filtri. Prova ad allargare la ricerca.</div>
+ <button class="btn" id="more">Mostra altre</button>
+ <details id="regBox"><summary>Regolamenti alternativi sul forum</summary>
+  <p>Alcune avventure sono scritte per regole diverse da quelle ufficiali. I link portano alle schede del forum, da cui si scaricano dopo aver fatto l'accesso.</p>
+  <ul id="regL"></ul>
+ </details>
+</main>
+<footer>
+ <h2>Avvertenze</h2>
+ <p><strong>Che cos'è questo sito.</strong> Un catalogo amatoriale, gratuito e senza pubblicità, che aiuta a trovare avventure per HeroQuest create dagli appassionati. Contiene schede descrittive e link: nessuna avventura è ospitata o distribuita qui.</p>
+ <p><strong>Nessuna affiliazione.</strong> Il sito non è affiliato, sponsorizzato o approvato da Hasbro, Avalon Hill, Games Workshop o dal Forum Italiano di HeroQuest. HeroQuest e Avalon Hill sono marchi di Hasbro. Gli altri marchi, nomi e personaggi citati appartengono ai rispettivi titolari e compaiono solo per descrivere le avventure.</p>
+ <p><strong>Diritti degli autori.</strong> Le avventure appartengono a chi le ha create. Il forum dichiara i propri contenuti sotto licenza CC BY-NC-ND 3.0 Italia: prima di riutilizzare un file, controlla le condizioni sul forum e nel file stesso.</p>
+ <p><strong>Correzioni e rimozioni.</strong> Se sei l'autore di un'avventura, un gestore del forum o il titolare di un diritto e vuoi correggere o togliere una scheda, usa il pulsante "<a class="seg" href="#">Segnala bug o errore</a>" indicando il titolo e il motivo. Le segnalazioni su GitHub sono pubbliche: non inserire dati personali.</p>
+ <p><strong>Nessuna garanzia.</strong> Durata, materiali e requisiti sono indicativi e possono contenere errori. Verificali nel libretto prima di giocare. "Gioco base" indica la scatola di HeroQuest, valutata sull'edizione Avalon Hill del 2021: le avventure classiche usano lo stesso tabellone e quasi gli stessi mostri. "Con sostituzioni" vuol dire che si gioca con il gioco base usando altri pezzi al posto di quelli mancanti.</p>
+ <p><strong>Licenze.</strong> Il codice è distribuito con licenza MIT-0; testi e dati originali del catalogo con licenza CC BY 4.0. Le licenze non si estendono ai materiali di terzi.</p>
+ <p><a href="privacy.html">Informativa privacy</a></p>
+ <p id="agg"></p>
+</footer>
+<a class="btn seg" id="segn" href="#">Segnala bug o errore</a>
+<dialog id="dlg" aria-labelledby="dt"><div id="dc"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ahq_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ahq_'+k,JSON.stringify(v))}catch(e){}}};
+// Segnalazioni: si aprono come issue nel repository, che avvisa chi lo gestisce.
+const REPO='https://github.com/mincass/heroquest-search';
+const segnala=r=>REPO+'/issues/new?template=errore.yml'+(r?'&title='+encodeURIComponent('Errore: '+r.titolo)+'&scheda='+encodeURIComponent(r.titolo+' (scheda '+r.id+')'):'');
+document.querySelectorAll('.seg').forEach(a=>{a.href=segnala();a.target='_blank';a.rel='noopener'});
+let D=[],list=[],shown=60;const favs=new Set(store.get('favs',[]));
+const ctrls=['q','ita','solo','fav','fEd','fTipo','fDur','fCosa','fMini','fReg','fEspM','sort'];let E={},G={};const mie=new Set(store.get('esp',[]));
+const durB=r=>/^circa 1 ora|30-45/.test(r.durata||'')?1:/serate|campagna/.test(r.durata||'')?3:2;
+const COSA={base:['ok','Solo gioco base'],stampe:['ok','Gioco base + stampe'],adatt:['mid','Gioco base con sostituzioni'],esp:['no','Richiede espansioni'],altro:['no','Servono altri elementi'],dub:['mid','Da verificare']};
+const MINI={stl:'stampabili in 3D (file inclusi)',carta:'di carta (incluse)',procurare:'da procurare'};
+const badge=r=>r.stato==='morto'?['off','Link non più attivo']:r.stato==='esterno'?['off','File su sito esterno']:COSA[r.cosa];
+const nomi=l=>(l||[]).map(e=>E[e]).join(', ');
+// Giocabile con il gioco base e le espansioni spuntate; "altro" e "da verificare" restano fuori.
+const posso=r=>['base','stampe','adatt'].includes(r.cosa)||r.cosa==='esp'&&r.esp.every(e=>mie.has(e));
+const perEsp=r=>!mie.size||($('fEspM').value==='usa'?(r.esp||[]).some(e=>mie.has(e)):posso(r));
+const perMini=(r,v)=>r.stato==='ok'&&(v==='no'?!r.mini&&r.cosa!=='dub':(r.mini||[]).includes(v));
+const num=n=>n.toLocaleString('it-IT');
+function filt(){
+ const q=$('q').value.trim().toLowerCase(),v=i=>$(i).value;
+ const L=D.filter(r=>!($('solo').checked&&!r.solo||!perEsp(r)||$('ita').checked&&!/ITA/.test(r.lingua)||$('fav').checked&&!favs.has(r.id)
+  ||v('fEd')&&r.edizione!==v('fEd')||v('fTipo')&&r.tipo!==v('fTipo')
+  ||v('fDur')&&(r.stato!=='ok'||durB(r)!=v('fDur'))||v('fCosa')&&r.cosa!==v('fCosa')||v('fMini')&&!perMini(r,v('fMini'))
+  ||v('fReg')&&(r.stato!=='ok'||(v('fReg')==='std'?G[r.reg]?.link:r.reg!==v('fReg')))
+  ||q&&![r.titolo,r.tema,r.autore].join(' ').toLowerCase().includes(q)));
+ if(v('sort')==='tit')L.sort((a,b)=>a.titolo.localeCompare(b.titolo,'it'));
+ if(v('sort')==='new')L.sort((a,b)=>b.id-a.id);
+ return L}
+function card(r){const [c,t]=badge(r);return `<button class="card" data-id="${esc(r.id)}"><span class="tags"><span class="tag">${r.edizione.startsWith('Avalon')?'Avalon Hill':'Classica'}</span><span class="tag">${esc(r.tipo)}</span><span class="tag">${esc(r.lingua)}</span><span class="tag ${c}">${t}</span></span><strong>${esc(r.titolo)}</strong><span class="t">${esc(r.tema)}</span><span class="foot"><span>${esc(r.durata)}</span>${favs.has(r.id)?'<span aria-label="Preferito">★</span>':''}</span></button>`}
+function render(){
+ list=filt();const s={};ctrls.forEach(c=>s[c]=$(c).type==='checkbox'?$(c).checked:$(c).value);store.set('f',s);store.set('esp',[...mie]);$('espT').textContent=mie.size?`Espansioni (${mie.size} ${mie.size>1?'scelte':'scelta'})`:'Scegli le espansioni';
+ $('grid').innerHTML=list.slice(0,shown).map(card).join('');
+ $('empty').style.display=list.length?'none':'block';
+ $('more').style.display=list.length>shown?'flex':'none';$('more').textContent=`Mostra altre (${list.length-shown})`;
+ $('count').textContent=`${list.length} avventure su ${D.length}`}
+const regole=r=>{const g=G[r.reg];return g?`<div><h3>Regole</h3><p>${g.link?`<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.nome)}</a>`:esc(g.nome)}</p></div>`:''};
+function zip(z){
+ if(!z)return '';
+ return `<div><h3>Contenuto del download</h3><p>${num(z.n)} file, ${z.mb<1?'meno di 1':num(Math.round(z.mb))} MB: ${z.tipi.map(([t,n])=>`${n} ${esc(t)}`).join(', ')}</p></div>
+ <details><summary>Elenco dei file</summary>${z.cart.map(([c,n,f])=>`<b>${esc(c||'Cartella principale')} (${n})</b><ul>${f.map(x=>`<li>${esc(x)}</li>`).join('')}${n>f.length?`<li>e altri ${n-f.length}</li>`:''}</ul>`).join('')}</details>`}
+function open(id){
+ const r=D.find(x=>x.id===id);if(!r)return;
+ const f=(h,v)=>v?`<div><h3>${h}</h3><p>${esc(v)}</p></div>`:'';
+ const giu=r.link;
+ const hint=r.stato==='morto'?'Il collegamento MEGA indicato nella scheda non era più attivo al momento del controllo.':r.stato==='esterno'?'La scheda del forum rimanda a un sito esterno.':r.multi?'Sul forum premi "Scarica il file" e scegli dalla lista. Serve aver fatto l\'accesso.':'Sul forum premi "Scarica il file". Serve aver fatto l\'accesso.';
+ $('dc').innerHTML=`<div class="dh"><h2 id="dt">${esc(r.titolo)}</h2><div class="tags"><span class="tag">${esc(r.edizione)}</span><span class="tag">${esc(r.tipo)}</span><span class="tag">${esc(r.lingua)}</span>${r.autore?`<span class="tag">di ${esc(r.autore)}</span>`:''}</div></div>
+ <div class="db">${f('Tema',r.tema)}
+ ${r.stato==='ok'?`<div class="two">${f('Imprese',r.imprese)}${f('Durata stimata',r.durata)}</div>
+ <div class="two">${f('Che cosa serve',COSA[r.cosa][1])}${f('Miniature extra',r.cosa==='dub'?'Da verificare':(r.mini||[]).map(m=>MINI[m]).join(', ')||'Nessuna')}</div>
+ <div class="two">${f(r.cosa==='dub'?'Espansioni probabili':'Espansioni necessarie',nomi(r.cosa==='dub'?r.cons:r.esp))}${r.cosa==='dub'?'':f('Espansioni utili ma non necessarie',nomi(r.cons))}</div>
+ <div class="two">${regole(r)}${f('Da giocare prima',r.prima)}${f('Da sapere',r.nota)}</div>
+ <div class="two">${f('Materiali inclusi',r.mat)}</div>
+ ${f('Stampa',r.stampa)}${zip(r.zip)}`:''}</div>
+ <div class="acts"><a class="btn red" href="${esc(giu)}" target="_blank" rel="noopener">${r.stato==='ok'?'Scarica dal forum':'Scheda sul forum'}</a>${r.disc?`<a class="btn" href="${esc(r.disc)}" target="_blank" rel="noopener">Discussione originale</a>`:''}<button class="btn" id="bf">${favs.has(r.id)?'Togli dai preferiti':'Aggiungi ai preferiti'}</button><button class="btn" id="bx">Chiudi</button></div><p class="hint">${hint}</p>`;
+ $('bf').onclick=()=>{favs.has(id)?favs.delete(id):favs.add(id);store.set('favs',[...favs]);render();open(id)};
+ $('bx').onclick=()=>$('dlg').close();
+ $('segn').href=segnala(r);$('dlg').append($('segn'));if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function start(j){
+ D=j.schede;E=j.espansioni;G=j.regolamenti;$('fReg').insertAdjacentHTML('beforeend',Object.entries(G).map(([k,g])=>`<option value="${k}">${esc(g.nome)}</option>`).join(''));$('regL').innerHTML=Object.values(G).filter(g=>g.link).map(g=>`<li><a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.nome)}</a></li>`).join('');$('espL').innerHTML=Object.entries(E).map(([k,n])=>`<label class="tog"><input type="checkbox" value="${k}"${mie.has(k)?' checked':''}> ${esc(n)}</label>`).join('');$('espL').onchange=e=>{e.target.checked?mie.add(e.target.value):mie.delete(e.target.value);shown=60;render()};const s=store.get('f',{});ctrls.forEach(c=>{if(s[c]!=null)$(c).type==='checkbox'?$(c).checked=s[c]:$(c).value=s[c]});
+ const ok=D.filter(r=>r.stato==='ok');
+ $('stats').innerHTML=[[D.length,'avventure in catalogo'],[ok.filter(r=>/ITA/.test(r.lingua)).length,'disponibili in italiano'],[ok.filter(r=>r.cosa==='base'||r.cosa==='stampe').length,'giocabili con il gioco base, stampe comprese']].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+ $('agg').textContent='Dati aggiornati al '+j.aggiornato.split('-').reverse().join('/')+'.';render()}
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)};
+$('dlg').addEventListener('close',()=>{$('segn').href=segnala();$('dlg').before($('segn'))});
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+ctrls.forEach(c=>$(c).addEventListener(c==='q'?'input':'change',()=>{shown=60;render()}));
+$('more').onclick=()=>{shown+=60;render()};
+$('reset').onclick=()=>{mie.clear();$('espL').querySelectorAll('input').forEach(i=>i.checked=false);ctrls.forEach(c=>{const e=$(c);if(e.type==='checkbox')e.checked=false;else e.value=e.tagName==='SELECT'?e.options[0].value:''});shown=60;render()};
+$('rnd').onclick=()=>{const L=list.filter(r=>r.stato==='ok');if(L.length)open(L[Math.floor(Math.random()*L.length)].id)};
+if(window.DATI)start(window.DATI);
+else fetch('dati.json').then(r=>r.json()).then(start).catch(()=>{$('empty').style.display='block';$('empty').textContent='Impossibile caricare i dati.'});
+}
+</script>
+</body>
+</html>

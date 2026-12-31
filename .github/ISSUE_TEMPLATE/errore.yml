@@ -1,0 +1,28 @@
+name: Segnala bug o errore
+description: Un dato sbagliato, un collegamento che non funziona o una richiesta dell'autore
+title: "Errore: "
+body:
+  - type: input
+    id: scheda
+    attributes:
+      label: Avventura
+      description: Titolo della scheda, se la segnalazione ne riguarda una.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Che cosa non va?
+      options:
+        - Dato sbagliato (espansioni, materiali, durata, descrizione)
+        - Collegamento che non funziona
+        - Sono l'autore e chiedo una modifica o la rimozione
+        - Problema del sito
+        - Altro
+    validations:
+      required: true
+  - type: textarea
+    id: dettagli
+    attributes:
+      label: Dettagli
+      description: Se puoi, indica la pagina del libretto. La segnalazione è pubblica, quindi non scrivere dati personali.
+    validations:
+      required: true

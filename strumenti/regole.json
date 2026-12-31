@@ -1,0 +1,67 @@
+{
+ "regolamenti": {
+  "HQX": {
+   "nome": "HeroQuest eXperience",
+   "link": "https://heroquestforum.it/index.php?/files/file/2041-heroquest-experience/"
+  },
+  "REV": {
+   "nome": "HeroQuest Revised Edition [ENG]",
+   "link": "https://heroquestforum.it/index.php?/files/file/1293-heroquest-revised-edition-game-rules-eng/"
+  },
+  "AHQ": {
+   "nome": "Advanced HeroQuest",
+   "link": "https://heroquestforum.it/index.php?/files/file/2275-advanced-heroquest-regolamento-seconda-edizione/"
+  },
+  "SRGM": {
+   "nome": "Super Role Game Master",
+   "link": "https://heroquestforum.it/index.php?/files/file/330-super-role-game-master/"
+  },
+  "GOB": {
+   "nome": "HeroQuest by I Goblin Viaggiatori",
+   "link": "https://heroquestforum.it/index.php?/files/file/150-heroquest-by-i-goblin-viaggiatori/"
+  },
+  "EXT": {
+   "nome": "Extreme HeroQuest",
+   "link": "https://heroquestforum.it/index.php?/files/file/1832-extreme-heroquest/"
+  },
+  "REIN": {
+   "nome": "Reinassance (regole incluse)",
+   "link": "https://heroquestforum.it/index.php?/files/file/71-reinassance-heroquest-steampunk/"
+  },
+  "USA": {
+   "nome": "Regole ufficiali americane"
+  },
+  "EU": {
+   "nome": "Regole ufficiali europee"
+  }
+ },
+ "schede": {
+  "2040": "HQX",
+  "1234": "REV",
+  "1717": "REV",
+  "1706": "REV",
+  "1716": "REV",
+  "1707": "REV",
+  "624": "AHQ",
+  "625": "AHQ",
+  "626": "AHQ",
+  "627": "AHQ",
+  "331": "SRGM",
+  "1258": "SRGM",
+  "300": "GOB",
+  "2204": "EXT",
+  "71": "REIN",
+  "1444": "USA",
+  "1453": "USA",
+  "567": "USA",
+  "1447": "USA",
+  "1197": "USA",
+  "1185": "USA",
+  "1186": "USA",
+  "1194": "USA",
+  "1167": "USA",
+  "1210": "USA",
+  "733": "EU",
+  "1687": "EU"
+ }
+}
