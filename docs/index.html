@@ -75,10 +75,10 @@ details b{font-size:14px;overflow-wrap:anywhere}
 <body>
 <header>
  <h1>Archivio HeroQuest</h1>
- <p>Avventure amatoriali per HeroQuest dal Forum Italiano di HeroQuest: cerca, filtra e apri la scheda per sapere che cosa contiene e che cosa serve per giocarla.</p>
+ <p>Motore di ricerca indipendente per le avventure amatoriali di HeroQuest: cerca, filtra e apri la scheda per sapere che cosa contiene e che cosa serve per giocarla.</p>
  <div id="stats"></div>
 </header>
-<p class="nota" style="margin:0"><strong>Questo sito è solo un motore di ricerca:</strong> non ospita e non distribuisce avventure. I file restano sul Forum Italiano di HeroQuest e si scaricano da lì, con l'<a href="https://heroquestforum.it/index.php?/register/" target="_blank" rel="noopener">iscrizione gratuita</a>.</p>
+<p class="nota" style="margin:0"><strong>Questo sito è solo un motore di ricerca:</strong> non ospita e non distribuisce avventure e non fa parte del forum. I file restano sul Forum Italiano di HeroQuest e si scaricano da lì, con l'<a href="https://heroquestforum.it/index.php?/register/" target="_blank" rel="noopener">iscrizione gratuita</a>.</p>
 <div class="bar">
  <div class="row">
   <input id="q" type="search" placeholder="Cerca titolo, tema, autore…" aria-label="Cerca">
@@ -118,7 +118,8 @@ details b{font-size:14px;overflow-wrap:anywhere}
  <p><strong>Che cos'è questo sito.</strong> Un catalogo amatoriale, gratuito e senza pubblicità, che aiuta a trovare avventure per HeroQuest create dagli appassionati. Contiene schede descrittive e link: nessuna avventura è ospitata o distribuita qui.</p>
  <p><strong>Nessuna affiliazione.</strong> Il sito non è affiliato, sponsorizzato o approvato da Hasbro, Avalon Hill, Games Workshop o dal Forum Italiano di HeroQuest. HeroQuest e Avalon Hill sono marchi di Hasbro. Gli altri marchi, nomi e personaggi citati appartengono ai rispettivi titolari e compaiono solo per descrivere le avventure.</p>
  <p><strong>Diritti degli autori.</strong> Le avventure appartengono a chi le ha create. Il forum dichiara i propri contenuti sotto licenza CC BY-NC-ND 3.0 Italia: prima di riutilizzare un file, controlla le condizioni sul forum e nel file stesso.</p>
- <p><strong>Correzioni e rimozioni.</strong> Se sei l'autore di un'avventura, un gestore del forum o il titolare di un diritto e vuoi correggere o togliere una scheda, usa il pulsante "<a class="seg" href="#">Segnala bug o errore</a>" indicando il titolo e il motivo. Si apre un modulo Google che non richiede un account; le risposte le legge solo il gestore del sito.</p>
+ <p><strong>Correzioni e rimozioni.</strong> Se sei l'autore di un'avventura, un gestore del forum o il titolare di un diritto e vuoi correggere o togliere una scheda, usa il pulsante "<a class="seg" href="#">Segnala bug o errore</a>" indicando il titolo e il motivo. Si apre un modulo Google che non richiede un account; le risposte le legge solo chi gestisce questo motore di ricerca.</p>
+ <p><strong>Che cosa segnalare qui.</strong> Il modulo riguarda solo questo motore di ricerca: schede, link e funzionamento delle pagine. Il forum non riceve le segnalazioni: per i file, i download e gli account rivolgiti direttamente al forum.</p>
  <p><strong>Nessuna garanzia.</strong> Durata, materiali e requisiti sono indicativi e possono contenere errori. Verificali nel libretto prima di giocare. "Gioco base" indica la scatola di HeroQuest, valutata sull'edizione Avalon Hill del 2021: le avventure classiche usano lo stesso tabellone e quasi gli stessi mostri. "Con sostituzioni" vuol dire che si gioca con il gioco base usando altri pezzi al posto di quelli mancanti.</p>
  <p><strong>Licenze.</strong> Il codice è distribuito con licenza MIT-0; testi e dati originali del catalogo con licenza CC BY 4.0. Le licenze non si estendono ai materiali di terzi.</p>
  <p><a href="privacy.html">Informativa privacy</a></p>
@@ -131,7 +132,7 @@ details b{font-size:14px;overflow-wrap:anywhere}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ahq_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ahq_'+k,JSON.stringify(v))}catch(e){}}};
-// Segnalazioni: si aprono come issue nel repository, che avvisa chi lo gestisce.
+// Segnalazioni sul motore di ricerca (non sul forum): modulo Google, che avvisa chi lo gestisce.
 const MODULO='https://docs.google.com/forms/d/e/1FAIpQLSfsyEHl40isI9PAEZDJKQT5-qAoxBrVym55rB9tOUzWP95rvA/viewform';
 const segnala=r=>MODULO+(r?'?usp=pp_url&entry.1709607523='+encodeURIComponent(r.titolo+' (scheda '+r.id+')'):'');
 document.querySelectorAll('.seg').forEach(a=>{a.href=segnala();a.target='_blank';a.rel='noopener'});

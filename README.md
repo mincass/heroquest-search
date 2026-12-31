@@ -8,7 +8,7 @@ Il progetto non ospita e non distribuisce i file delle avventure: restano sul fo
 
 ## Segnalare un errore
 
-Usa il pulsante "Segnala bug o errore" del sito, che apre un modulo Google senza bisogno di un account, oppure apri una issue (pubblica).
+Usa il pulsante "Segnala bug o errore" del sito, che apre un modulo Google senza bisogno di un account, oppure apri una issue (pubblica). Le segnalazioni riguardano solo il motore di ricerca: per i file, i download e gli account bisogna rivolgersi al forum.
 
 ## Struttura
 
