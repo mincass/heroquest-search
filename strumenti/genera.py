@@ -114,7 +114,7 @@ def main():
         r = {"id": ident, **{k: val(n) for k, n in COL.items()}, "link": link}
         r["tema"] = descr.get(ident, r["tema"])
         stato = val("Stato")
-        r["stato"] = "ok" if stato == "scaricato" else "morto" if "MEGA" in stato else "esterno"
+        r["stato"] = "ok" if stato == "scaricato" or stato.startswith("sul forum") else "morto" if "MEGA" in stato else "esterno"
         d = disc.get(ident)
         if d:
             r["disc"] = f"{FORUM}/topic/{d['topic']}-{link.rstrip('/').split('/file/')[1].split('-', 1)[1]}/"
